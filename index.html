@@ -83,12 +83,23 @@ section{padding:44px 0 8px}
 .step p{margin:0;color:var(--muted);font-size:.94rem}
 
 /* details list */
-.details{display:grid;gap:10px}
+.details{display:grid;gap:14px}
 @media(min-width:760px){.details{grid-template-columns:1fr 1fr}}
-.detail{display:flex;gap:12px;align-items:flex-start;background:rgba(13,33,66,.76);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(245,241,230,.12);border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(245,241,230,.06)}
-.detail svg{flex:0 0 auto;margin-top:4px}
-.detail b{display:block}
-.detail span{color:var(--muted);font-size:.92rem}
+.detail{display:flex;flex-direction:column;gap:10px;background:rgba(13,33,66,.82);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(245,241,230,.12);border-radius:20px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(245,241,230,.06)}
+.detail .d-top{display:flex;align-items:center;gap:12px}
+.detail .d-ic{width:46px;height:46px;flex:0 0 auto;border-radius:13px;background:rgba(201,164,92,.14);border:1px solid var(--line);display:grid;place-items:center}
+.detail .d-num{margin-inline-start:auto;font-family:"Bebas Neue",sans-serif;color:rgba(232,201,126,.55);font-size:1.35rem;line-height:1;letter-spacing:.05em}
+.detail b{display:block;font-size:1.08rem;line-height:1.5}
+.detail b .en{color:var(--gold2);font-size:1.12rem}
+.detail p{margin:0;color:#c7d2e2;font-size:.96rem;line-height:1.9}
+.detail p strong{color:var(--cream);font-weight:800}
+.detail .tag{display:inline-flex;align-self:flex-start;border:1px solid var(--line);background:rgba(201,164,92,.1);color:var(--gold2);border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:800}
+.detail.feature{grid-column:1/-1;background:linear-gradient(135deg,rgba(18,41,79,.92),rgba(13,33,66,.86));border-color:rgba(201,164,92,.4)}
+.detail.feature p{font-size:1.02rem;max-width:52rem}
+.detail.closing{grid-column:1/-1;align-items:center;text-align:center;padding:28px 22px;background:linear-gradient(135deg,rgba(201,164,92,.16),rgba(13,33,66,.88) 55%);border-color:rgba(201,164,92,.45)}
+.detail.closing .big-en{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1;color:var(--gold2);letter-spacing:.06em}
+.detail.closing p{max-width:36rem}
+.detail.closing .years{direction:ltr;font-weight:900;color:var(--cream);letter-spacing:.12em;font-size:.95rem}
 
 /* ---------- form ---------- */
 .form-card{background:linear-gradient(180deg,rgba(16,41,78,.94),rgba(11,30,58,.96));backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border:1px solid var(--line);border-radius:24px;padding:22px 18px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(232,201,126,.14)}
@@ -219,22 +230,68 @@ footer .en{color:var(--gold2);font-size:1.1rem}
   <section id="design">
     <div class="sec-head"><h2>تفاصيل التصميم</h2><span class="en">THE DESIGN</span></div>
     <div class="details">
-      <div class="detail">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
-        <div><b>من الأمام</b><span>شعار دائري مطرّز «SENIORS — MTI — CLASS OF 2026» على الصدر، وأزرار كبس معدنية.</span></div>
-      </div>
-      <div class="detail">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
-        <div><b>من الخلف</b><span>تطريز كامل: MTI فوق معبد طبي بأعمدة، سماعة طبية، وسنوات الدفعة 2021 – 2026 وكلمة MEDICINE.</span></div>
-      </div>
-      <div class="detail">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
-        <div><b>الخامة والتشطيب</b><span>قماش كحلي غامق مع أساور وياقة ووسط مخطط بالكريمي — ستايل Baseball / Varsity كلاسيك.</span></div>
-      </div>
-      <div class="detail">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
-        <div><b>المقاسات</b><span>من XS إلى 4XL، ولو مقاسك مش موجود اختر «مقاس خاص» واكتب المقاسات بالتفصيل.</span></div>
-      </div>
+
+      <article class="detail feature">
+        <div class="d-top">
+          <span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+          <b>الفكرة العامة — شيك من أول نظرة، وأعمق كل ما تقرّب</b>
+          <span class="d-num">01</span>
+        </div>
+        <p>تصميم <strong>احترافي ومتوازن</strong>، يلفت العين من أول نظرة، وكل ما تقرّب منه تكتشف تفاصيل أكتر. بيجمع في تكوين واحد <strong>هوية الجامعة + هوية الدفعة + روح الطب</strong> — من غير زحمة ومن غير ما عنصر يطغى على التاني. النتيجة جاكيت شكله بسيط من بعيد، وحكايته كاملة من قريب.</p>
+        <span class="tag">MTI × الدفعة × الطب</span>
+      </article>
+
+      <article class="detail">
+        <div class="d-top">
+          <span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span>
+          <b>الواجهة الأمامية — الشعار اللي على الصدر</b>
+          <span class="d-num">02</span>
+        </div>
+        <p>على الصدر هتلاقي <strong>الشعار الدائري المعتمد</strong>، مرسوم حوالين شعار <span class="en">MTI</span> وكلمتين بيعرّفوا صاحبه فورًا: <span class="en">SENIORS</span> و <span class="en">CLASS OF 2026</span>. الشعار <strong>مطرّز مش مطبوع</strong> — وده فرق كبير: التطريز بيدّي ملمس وعمق وبروز حقيقي، وبيعيش مع الجاكيت بدل ما يبهت أو يتقشّر مع الوقت.</p>
+      </article>
+
+      <article class="detail">
+        <div class="d-top">
+          <span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V10M15 20V10M20 20V10"/><path d="M2.5 10L12 4l9.5 6"/><path d="M2 20h20"/></svg></span>
+          <b>الواجهة الخلفية — حكاية الدفعة كلها</b>
+          <span class="d-num">03</span>
+        </div>
+        <p>الضهر هو لوحة التصميم الكبيرة: <strong>رقم الدفعة متداخل مع حروف <span class="en">MTI</span></strong> في تكوين واحد متماسك، وتواريخ <strong><span dir="ltr">2021 – 2026</span></strong> بترسم حدود الرحلة من أول يوم لآخر يوم. وفي قلب التكوين <strong>السماعة الطبية</strong> بتربط كل العناصر ببعض — لأنها الرمز الأوضح للمهنة اللي الرحلة دي كانت عشانها.</p>
+      </article>
+
+      <article class="detail">
+        <div class="d-top">
+          <span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></span>
+          <b>الرسالة — <span class="en">SENIORS × MEDICINE</span></b>
+          <span class="d-num">04</span>
+        </div>
+        <p>من الأمام ومن الخلف، الرسالة واحدة وواضحة: <strong>إحنا دفعة التخرّج، وإحنا طب</strong>. الأمام بيقدّمك بالشعار والسنة، والخلف بيحكي قصتك بالأرقام والتواريخ والرموز. مفيش عنصر محطوط للزينة وخلاص — كل تفصيلة بتقول حتة من هويتك.</p>
+      </article>
+
+      <article class="detail">
+        <div class="d-top">
+          <span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10a2.5 2.5 0 1 1 2.3-3.4L17 14.3A2.5 2.5 0 1 1 14.3 17L6.6 9.3A2.5 2.5 0 0 1 7 10z"/><circle cx="6" cy="6" r="1" fill="#e8c97e"/><circle cx="18" cy="18" r="1" fill="#e8c97e"/></svg></span>
+          <b>التفاصيل الطبية — جوه الأعمدة</b>
+          <span class="d-num">05</span>
+        </div>
+        <p>دي التفصيلة اللي مش هتشوفها غير لما تقرّب: <strong>داخل الأعمدة</strong> في التصميم الخلفي مستخبية تفاصيل طبية مدروسة — <strong>عظام</strong> بتشير لعلم التشريح، أول وأساس كل اللي اتعلمته، و<strong>أداة جراحية</strong> بتلمّح للتخصص والممارسة العملية. تفاصيل صغيرة في حجمها، كبيرة في معناها.</p>
+      </article>
+
+      <article class="detail">
+        <div class="d-top">
+          <span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9z"/><path d="M12 6.7v13.8"/></svg></span>
+          <b>القلب والعقل — صوتين ماشيين معاك طول الرحلة</b>
+          <span class="d-num">06</span>
+        </div>
+        <p>في التصميم رمز بينقسم نصّين: <strong>نصف قلب ونصف عقل</strong>. لأن رحلة الطب عمرها ما كانت بعقل بس ولا بقلب بس — فيها قرارات محتاجة تفكير هادي وحسابات دقيقة، ولحظات محتاجة إحساس وإنسانية قبل أي علم. النصّين بيكمّلوا بعض، زي ما الطبيب الحقيقي بيكمّل بين الاتنين.</p>
+      </article>
+
+      <article class="detail closing">
+        <span class="big-en">WE MADE IT</span>
+        <p>الختام اللي التصميم كله بيوصّل له: خمس سنين من <strong><span dir="ltr">2021</span> لـ <span dir="ltr">2026</span></strong> — تعب ومذاكرة وليالي طويلة — انتهت بجملة واحدة تستاهل تتلبس وتتعلّق ذكرى العمر كله.</p>
+        <span class="years">2021 ——— 2026</span>
+      </article>
+
     </div>
   </section>
 
