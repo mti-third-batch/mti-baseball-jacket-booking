@@ -93,7 +93,9 @@ section{padding:44px 0 8px}
 .fgroup{margin-bottom:20px}
 .fgroup>label,.fgroup .flabel{display:block;font-weight:800;margin-bottom:8px}
 .fgroup .hint{color:var(--muted);font-size:.86rem;font-weight:400}
-input[type=text],input[type=tel],textarea{width:100%;background:var(--field);border:1.5px solid rgba(245,241,230,.16);border-radius:14px;color:var(--ink);padding:12px 14px;font-family:inherit;font-size:1rem}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;background:var(--field);border:1.5px solid rgba(245,241,230,.16);border-radius:14px;color:var(--ink);padding:12px 14px;font-family:inherit;font-size:1rem}
+.special-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.special-grid .subfield label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px;color:var(--muted)}
 input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 textarea{resize:vertical;min-height:74px}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -265,8 +267,17 @@ footer .en{color:var(--gold2);font-size:1.1rem}
         </div>
 
         <div class="fgroup" id="specialWrap" hidden>
-          <label for="fSpecial">تفاصيل المقاس الخاص *</label>
-          <input type="text" id="fSpecial" name="specialSize" placeholder="اكتب مقاساتك: الصدر، الطول، الكم… إلخ" />
+          <span class="flabel">تفاصيل المقاس الخاص * <span class="hint">(اكتب الطول والعرض بالسنتيمتر)</span></span>
+          <div class="special-grid">
+            <div class="subfield">
+              <label for="fSpecialLength">الطول (سم) *</label>
+              <input type="number" id="fSpecialLength" name="specialLength" inputmode="decimal" min="1" step="any" placeholder="مثال: 70" />
+            </div>
+            <div class="subfield">
+              <label for="fSpecialWidth">العرض (سم) *</label>
+              <input type="number" id="fSpecialWidth" name="specialWidth" inputmode="decimal" min="1" step="any" placeholder="مثال: 55" />
+            </div>
+          </div>
         </div>
 
         <div class="fgroup">
@@ -478,7 +489,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     if(e.target.name === 'size'){
       var special = e.target.value === 'special';
       specialWrap.hidden = !special;
-      if(special) document.getElementById('fSpecial').focus();
+      if(special) document.getElementById('fSpecialLength').focus();
     }
     if(e.target.name === 'designPaid' || e.target.name === 'addon') refreshPrice();
   });
@@ -550,14 +561,16 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     var phone = document.getElementById('fPhone').value.trim();
     var sizeEl = form.querySelector('input[name="size"]:checked');
     var paidEl = form.querySelector('input[name="designPaid"]:checked');
-    var special = document.getElementById('fSpecial').value.trim();
+    var specialLength = document.getElementById('fSpecialLength').value.trim();
+    var specialWidth = document.getElementById('fSpecialWidth').value.trim();
+    var special = (specialLength && specialWidth) ? ("الطول: " + specialLength + " سم × العرض: " + specialWidth + " سم") : "";
     var notes = document.getElementById('fNotes').value.trim();
 
     var words = name.split(/\s+/).filter(Boolean);
     if(words.length < 3) return showErr("من فضلك اكتب الاسم الثلاثي كامل (3 أسماء على الأقل).");
     if(!/^01[0-9]{9}$/.test(phone.replace(/[\s-]/g,''))) return showErr("من فضلك اكتب رقم موبايل مصري صحيح مكون من 11 رقم ويبدأ بـ 01.");
     if(!sizeEl) return showErr("من فضلك اختر المقاس.");
-    if(sizeEl.value === 'special' && !special) return showErr("اخترت مقاس خاص — اكتب تفاصيل المقاس المطلوبة.");
+    if(sizeEl.value === 'special' && (!specialLength || !specialWidth)) return showErr("اخترت مقاس خاص — اكتب الطول والعرض الاتنين بالسنتيمتر.");
     if(!paidEl) return showErr("من فضلك اختر هل دفعت رسوم التصميم ولا لأ، عشان نحدد المبلغ الصح.");
 
     var price = (paidEl.value === "نعم" ? 680 : 710) + addonsTotal();
