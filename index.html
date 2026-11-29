@@ -252,6 +252,11 @@ footer .en{color:var(--gold2);font-size:1.1rem}
         </div>
 
         <div class="fgroup">
+          <label for="fSleeveName">الاسم على الكم <span class="hint">(اختياري — الاسم اللي عاوز يكتبه على كم الجاكيت)</span></label>
+          <input type="text" id="fSleeveName" name="sleeveName" placeholder="مثال: Mohamed" />
+        </div>
+
+        <div class="fgroup">
           <span class="flabel" id="sizeLabel">المقاس *</span>
           <div class="sizes" role="radiogroup" aria-labelledby="sizeLabel" id="sizeGroup">
             <label class="chip"><input type="radio" name="size" value="XS"><span>XS</span></label>
@@ -564,6 +569,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     var specialLength = document.getElementById('fSpecialLength').value.trim();
     var specialWidth = document.getElementById('fSpecialWidth').value.trim();
     var special = (specialLength && specialWidth) ? ("الطول: " + specialLength + " سم × العرض: " + specialWidth + " سم") : "";
+    var sleeveName = document.getElementById('fSleeveName').value.trim();
     var notes = document.getElementById('fNotes').value.trim();
 
     var words = name.split(/\s+/).filter(Boolean);
@@ -575,7 +581,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
 
     var price = (paidEl.value === "نعم" ? 680 : 710) + addonsTotal();
     var aText = addonsText();
-    var fullNotes = (notes ? notes + "\n" : "") + "الإضافات المختارة: " + aText;
+    var fullNotes = (notes ? notes + "\n" : "") + "الإضافات المختارة: " + aText + (sleeveName ? ("\nالاسم على الكم: " + sleeveName) : "");
     var hasShot = !!shotData;
     var body = new URLSearchParams();
     body.set('name', name);
@@ -585,6 +591,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     body.set('designPaid', paidEl.value);
     body.set('price', String(price));
     body.set('addons', aText);
+    body.set('sleeveName', sleeveName);
     body.set('notes', fullNotes);
     body.set('screenshot', shotData);
     body.set('screenshotType', hasShot ? shotType : '');
@@ -594,17 +601,18 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     submitBtn.textContent = "جاري إرسال الحجز…";
 
     fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: body.toString() })
-      .then(function(){ showSuccess(name, sizeEl, special, price, hasShot, aText); })
+      .then(function(){ showSuccess(name, sizeEl, special, price, hasShot, aText, sleeveName); })
       .catch(function(){
         submitBtn.disabled = false; submitBtn.textContent = "تأكيد الحجز ✓";
         showErr("حصلت مشكلة في الاتصال أثناء الإرسال. اتأكد من الإنترنت وحاول تاني.");
       });
   });
 
-  function showSuccess(name, sizeEl, special, price, hasShot, aText){
+  function showSuccess(name, sizeEl, special, price, hasShot, aText, sleeveName){
     var sizeTxt = sizeEl.value === 'special' ? ('مقاس خاص — ' + special) : sizeEl.value;
     document.getElementById('successRef').innerHTML =
       "<b>الاسم:</b> " + escapeHtml(name) + "<br>" +
+      (sleeveName ? ("<b>الاسم على الكم:</b> " + escapeHtml(sleeveName) + "<br>") : "") +
       "<b>المقاس:</b> " + escapeHtml(sizeTxt) + "<br>" +
       "<b>الإضافات:</b> " + escapeHtml(aText || "بدون إضافات") + "<br>" +
       "<b>المبلغ الإجمالي:</b> " + price + " جنيه<br>" +
