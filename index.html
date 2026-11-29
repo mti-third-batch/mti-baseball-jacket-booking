@@ -171,6 +171,10 @@ textarea{resize:vertical;min-height:74px}
 .upload input[type=file]{width:100%;color:var(--muted);font-family:inherit}
 .upload .fname{color:var(--gold2);font-weight:700;font-size:.92rem;margin-top:6px;word-break:break-all}
 .upload img{max-height:220px;margin:10px auto 0;border-radius:12px}
+.upload.error{border:2.5px solid var(--err);background:rgba(255,107,107,.1);box-shadow:0 0 0 4px rgba(255,107,107,.22)}
+.req-tag{display:inline-block;background:var(--err);color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:900;vertical-align:middle}
+.upload .miss-msg{display:none;color:#ffb3b3;font-weight:800;margin-top:8px}
+.upload.error .miss-msg{display:block}
 .submit{width:100%;font-size:1.15rem;padding:15px}
 .submit[disabled]{opacity:.6;cursor:wait}
 .err{display:none;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.5);color:#ffb3b3;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:700}
@@ -444,16 +448,17 @@ footer .en{color:var(--gold2);font-size:1.1rem}
             <div class="pc-actions">
               <button type="button" class="copybtn" id="copyBtn">📋 نسخ الرقم</button>
             </div>
-            <p class="pc-note">بعد التحويل، ارفع سكرين شوت التحويل تحت عشان حجزك يتأكد.</p>
+            <p class="pc-note">بعد التحويل، ارفع سكرين شوت التحويل تحت — <b>الحجز مش هيتأكد من غير الدفع والسكرين.</b></p>
           </div>
         </div>
 
-        <div class="fgroup">
-          <label for="fShot">سكرين شوت التحويل <span class="hint">(اختياري — لو لسه هتحوّل، أكّد الحجز وابعته بعدين)</span></label>
-          <div class="upload">
-            <input type="file" id="fShot" accept="image/*" />
+        <div class="fgroup" id="shotGroup">
+          <label for="fShot">سكرين شوت التحويل * <span class="req-tag">إلزامي</span> <span class="hint">(الحجز مش هيتأكد من غير ما تدفع وترفع سكرين التحويل)</span></label>
+          <div class="upload" id="shotUpload">
+            <input type="file" id="fShot" accept="image/*" required />
             <div class="fname" id="shotName"></div>
             <img id="shotPreview" alt="معاينة سكرين شوت التحويل" hidden />
+            <div class="miss-msg">⚠️ لسه ما رفعتش سكرين شوت التحويل — حوّل على InstaPay وارفع السكرين هنا الأول.</div>
           </div>
         </div>
 
@@ -466,7 +471,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2fbf71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </div>
         <h3>تم استلام حجزك بنجاح 🎉</h3>
-        <p id="successMsg">حجزك وصلنا وهيتم مراجعة التحويل وتأكيده معاك على رقم الموبايل اللي سجلته. لو لسه ما حوّلتش، حوّل على InstaPay <b dir="ltr">01013000029</b> وابعت السكرين للمنظمين.</p>
+        <p id="successMsg">حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على رقم الموبايل اللي سجلته.</p>
         <div class="ref" id="successRef"></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px">
           <button type="button" class="btn btn-ghost" id="againBtn">تسجيل حجز تاني</button>
@@ -497,6 +502,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
   var shotInput = document.getElementById('fShot');
   var shotName = document.getElementById('shotName');
   var shotPreview = document.getElementById('shotPreview');
+  var shotUpload = document.getElementById('shotUpload');
   var shotData = "", shotType = "";
 
   function currentPrice(){
@@ -570,6 +576,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     var file = shotInput.files && shotInput.files[0];
     shotData = ""; shotType = "";
     if(!file){ shotName.textContent=""; shotPreview.hidden = true; return; }
+    shotUpload.classList.remove('error');
     shotType = file.type || "image/jpeg";
     shotName.textContent = "📎 " + file.name;
     var reader = new FileReader();
@@ -605,6 +612,12 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     errBox.scrollIntoView({behavior:'smooth', block:'center'});
   }
   function hideErr(){ errBox.classList.remove('show'); }
+  function showShotErr(){
+    errBox.textContent = "الحجز مش هيتأكد من غير الدفع! حوّل المبلغ على InstaPay على الرقم 01013000029 الأول، وبعدين ارفع سكرين شوت التحويل هنا.";
+    errBox.classList.add('show');
+    shotUpload.classList.add('error');
+    document.getElementById('shotGroup').scrollIntoView({behavior:'smooth', block:'center'});
+  }
 
   form.addEventListener('submit', function(ev){
     ev.preventDefault(); hideErr();
@@ -622,6 +635,10 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     if(!sizeEl) return showErr("من فضلك اختر المقاس.");
     if(sizeEl.value === 'special' && (!specialLength || !specialWidth)) return showErr("اخترت مقاس خاص — اكتب الطول والعرض الاتنين بالسنتيمتر.");
     if(!paidEl) return showErr("من فضلك اختر هل دفعت رسوم التصميم ولا لأ، عشان نحدد المبلغ الصح.");
+    if(!shotData){
+      if(shotInput.files && shotInput.files[0]) return showErr("الصورة لسه بتتجهّز — استنى ثانية وحاول تأكيد الحجز تاني.");
+      return showShotErr();
+    }
 
     var price = (paidEl.value === "نعم" ? 680 : 710) + addonsTotal();
     var aText = addonsText();
@@ -638,7 +655,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     body.set('notes', fullNotes);
     body.set('screenshot', shotData);
     body.set('screenshotType', hasShot ? shotType : '');
-    body.set('paymentStatus', hasShot ? 'تم التحويل - بانتظار التأكيد' : 'لم يتم التحويل بعد');
+    body.set('paymentStatus', 'تم التحويل - بانتظار التأكيد');
 
     submitBtn.disabled = true;
     submitBtn.textContent = "جاري إرسال الحجز…";
@@ -658,10 +675,9 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       "<b>المقاس:</b> " + escapeHtml(sizeTxt) + "<br>" +
       "<b>الإضافات:</b> " + escapeHtml(aText || "بدون إضافات") + "<br>" +
       "<b>المبلغ الإجمالي:</b> " + price + " جنيه<br>" +
-      "<b>حالة الدفع:</b> " + (hasShot ? "تم التحويل — بانتظار التأكيد" : "لم يتم التحويل بعد");
-    document.getElementById('successMsg').innerHTML = hasShot
-      ? "حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على رقم الموبايل اللي سجلته. شكرًا ليك 🎉"
-      : "حجزك وصلنا. فاضل خطوة واحدة: حوّل <b>" + price + " جنيه</b> على InstaPay <b dir='ltr'>01013000029</b> وابعت سكرين التحويل لمنظمي الدفعة عشان حجزك يتأكد نهائيًا.";
+      "<b>حالة الدفع:</b> تم التحويل — بانتظار التأكيد";
+    document.getElementById('successMsg').innerHTML =
+      "حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على رقم الموبايل اللي سجلته. شكرًا ليك 🎉";
     form.hidden = true;
     var box = document.getElementById('successBox');
     box.classList.add('show');
@@ -674,6 +690,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     document.getElementById('successBox').classList.remove('show');
     specialWrap.hidden = true; shotData=""; shotType="";
     shotName.textContent=""; shotPreview.hidden = true;
+    shotUpload.classList.remove('error'); hideErr();
     submitBtn.disabled = false; submitBtn.textContent = "تأكيد الحجز ✓";
     refreshPrice();
     document.getElementById('book').scrollIntoView({behavior:'smooth'});
