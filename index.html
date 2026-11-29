@@ -463,15 +463,15 @@ footer .en{color:var(--gold2);font-size:1.1rem}
         </div>
 
         <button type="submit" class="btn btn-gold submit" id="submitBtn">تأكيد الحجز ✓</button>
-        <p class="hint" style="color:var(--muted);text-align:center;margin:12px 0 0;font-size:.88rem">بالضغط على تأكيد الحجز، بياناتك هتتبعت لفريق تنظيم الدفعة وهيتم مراجعة التحويل وتأكيد الحجز معاك على رقم الموبايل اللي سجلته.</p>
+        <p class="hint" style="color:var(--muted);text-align:center;margin:12px 0 0;font-size:.88rem">بالضغط على تأكيد الحجز، حجزك بيبقى مؤكد على طول وبياناتك هتتبعت لفريق تنظيم الدفعة.</p>
       </form>
 
       <div class="success" id="successBox" role="status">
         <div class="tick">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2fbf71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
         </div>
-        <h3>تم استلام حجزك بنجاح 🎉</h3>
-        <p id="successMsg">حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على رقم الموبايل اللي سجلته.</p>
+        <h3>حجزك مؤكد 🎉</h3>
+        <p id="successMsg">حجزك مؤكد — وصلنا مع سكرين شوت التحويل، وحجزك اتأكد على طول.</p>
         <div class="ref" id="successRef"></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px">
           <button type="button" class="btn btn-ghost" id="againBtn">تسجيل حجز تاني</button>
@@ -655,7 +655,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     body.set('notes', fullNotes);
     body.set('screenshot', shotData);
     body.set('screenshotType', hasShot ? shotType : '');
-    body.set('paymentStatus', 'تم التحويل - بانتظار التأكيد');
+    body.set('paymentStatus', 'مؤكد');
 
     submitBtn.disabled = true;
     submitBtn.textContent = "جاري إرسال الحجز…";
@@ -675,9 +675,9 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       "<b>المقاس:</b> " + escapeHtml(sizeTxt) + "<br>" +
       "<b>الإضافات:</b> " + escapeHtml(aText || "بدون إضافات") + "<br>" +
       "<b>المبلغ الإجمالي:</b> " + price + " جنيه<br>" +
-      "<b>حالة الدفع:</b> تم التحويل — بانتظار التأكيد";
+      "<b>حالة الدفع:</b> مؤكد";
     document.getElementById('successMsg').innerHTML =
-      "حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على رقم الموبايل اللي سجلته. شكرًا ليك 🎉";
+      "حجزك مؤكد 🎉 وصلنا مع سكرين شوت التحويل، وحجزك اتأكد على طول. شكرًا ليك!";
     form.hidden = true;
     var box = document.getElementById('successBox');
     box.classList.add('show');
