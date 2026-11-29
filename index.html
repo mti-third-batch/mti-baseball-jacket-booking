@@ -121,16 +121,20 @@ textarea{resize:vertical;min-height:74px}
 .chip span{display:flex;align-items:center;justify-content:center;height:100%;min-height:48px;border:1.5px solid rgba(245,241,230,.18);border-radius:14px;background:var(--field);font-weight:800;padding:8px 4px;text-align:center}
 .chip input:checked+span{border-color:var(--gold);background:rgba(201,164,92,.16);color:var(--gold2);box-shadow:0 0 0 1px var(--gold)}
 .chip input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
-.payopts{display:grid;gap:10px}
+.payopts{display:grid;gap:14px}
 @media(min-width:640px){.payopts{grid-template-columns:1fr 1fr}}
 .payopt{display:block;position:relative;cursor:pointer}
 .payopt input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2;width:100%;height:100%}
-.payopt .box{display:block;border:1.5px solid rgba(245,241,230,.18);border-radius:16px;background:var(--field);padding:14px 16px;height:100%;line-height:1.6}
-.payopt b{display:block;font-size:1rem}
-.payopt .amt{color:var(--gold2);font-weight:900;font-size:1.35rem}
-.payopt small{color:var(--muted)}
-.payopt input:checked~.box{border-color:var(--gold);background:rgba(201,164,92,.13);box-shadow:0 0 0 1px var(--gold)}
-.payopt input:focus-visible~.box{outline:2px solid var(--gold2);outline-offset:2px}
+.payopt .box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border:3px solid rgba(245,241,230,.55);border-radius:18px;background:var(--field);padding:22px 16px;min-height:132px;height:100%;line-height:1.55;transition:border-color .15s,background .15s,box-shadow .15s}
+.payopt .box::before{content:"";width:22px;height:22px;border:2.5px solid rgba(245,241,230,.6);border-radius:50%;margin-bottom:6px;background:transparent}
+.payopt b{display:block;font-size:1.3rem;font-weight:900}
+.payopt .amt{color:var(--gold2);font-weight:900;font-size:1.6rem;line-height:1.3}
+.payopt small{color:var(--muted);font-size:.9rem}
+.payopt input:checked~.box{border-color:var(--gold2);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;box-shadow:0 0 0 3px rgba(201,164,92,.4),0 14px 30px rgba(201,164,92,.35)}
+.payopt input:checked~.box::before{background:#1a1206;border-color:#1a1206;box-shadow:inset 0 0 0 3.5px var(--gold2)}
+.payopt input:checked~.box .amt{color:#1a1206}
+.payopt input:checked~.box small{color:rgba(26,18,6,.78);font-weight:700}
+.payopt input:focus-visible~.box{outline:3px solid var(--gold2);outline-offset:3px}
 .addons{display:grid;gap:10px}
 @media(min-width:640px){.addons{grid-template-columns:1fr 1fr}}
 .addon{display:block;position:relative;cursor:pointer}
@@ -162,8 +166,6 @@ textarea{resize:vertical;min-height:74px}
 .paycard .pc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative}
 .copybtn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206;border:0;border-radius:12px;padding:11px 22px;font-family:inherit;font-weight:800;cursor:pointer;font-size:1rem;box-shadow:0 8px 20px rgba(201,164,92,.3)}
 .copybtn.done{background:var(--ok);color:#fff;box-shadow:none}
-.wabtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#25d366;color:#06281a;border:0;border-radius:12px;padding:11px 22px;font-family:inherit;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.25)}
-.wabtn svg{flex:0 0 auto}
 .paycard .pc-note{color:var(--muted);font-size:.85rem;margin:12px 0 0;position:relative}
 .upload{border:1.5px dashed rgba(245,241,230,.3);border-radius:16px;padding:16px;text-align:center;background:var(--field)}
 .upload input[type=file]{width:100%;color:var(--muted);font-family:inherit}
@@ -309,13 +311,8 @@ footer .en{color:var(--gold2);font-size:1.1rem}
         </div>
 
         <div class="fgroup">
-          <label for="fPhone">رقم الموبايل * <span class="hint">(المسجل على InstaPay / واتساب)</span></label>
+          <label for="fPhone">رقم الموبايل * <span class="hint">(المسجل على InstaPay)</span></label>
           <input type="tel" id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required />
-        </div>
-
-        <div class="fgroup">
-          <label for="fSleeveName">الاسم على الكم <span class="hint">(اختياري — الاسم اللي عاوز يكتبه على كم الجاكيت)</span></label>
-          <input type="text" id="fSleeveName" name="sleeveName" placeholder="مثال: Mohamed" />
         </div>
 
         <div class="fgroup">
@@ -352,11 +349,11 @@ footer .en{color:var(--gold2);font-size:1.1rem}
           <div class="payopts" role="radiogroup" aria-labelledby="payLabel">
             <label class="payopt">
               <input type="radio" name="designPaid" value="نعم">
-              <span class="box"><b>أيوه، دفعت رسوم التصميم</b><span class="amt">680 جنيه</span><br><small>ده إجمالي مبلغ الجاكيت المطلوب تحويله</small></span>
+              <span class="box"><b>دفعت فلوس التصميم</b><span class="amt">680 جنيه</span><br><small>ده إجمالي مبلغ الجاكيت المطلوب تحويله</small></span>
             </label>
             <label class="payopt">
               <input type="radio" name="designPaid" value="لا">
-              <span class="box"><b>لأ، لسه ما دفعتش</b><span class="amt">710 جنيه</span><br><small>شامل رسوم التصميم — إجمالي المبلغ المطلوب</small></span>
+              <span class="box"><b>لا، ما دفعتش</b><span class="amt">710 جنيه</span><br><small>شامل رسوم التصميم — إجمالي المبلغ المطلوب</small></span>
             </label>
           </div>
         </div>
@@ -418,6 +415,15 @@ footer .en{color:var(--gold2);font-size:1.1rem}
                 <span class="pr">+20 جنيه</span>
               </span>
             </label>
+            <label class="addon">
+              <input type="checkbox" name="addon" data-name="كارت" data-price="0">
+              <span class="box">
+                <span class="tickbox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8c97e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h5"/></svg></span>
+                <span class="nm">كارت</span>
+                <span class="pr free">مجاني · +0 جنيه</span>
+              </span>
+            </label>
           </div>
         </div>
 
@@ -437,12 +443,8 @@ footer .en{color:var(--gold2);font-size:1.1rem}
             <div class="num" id="instaNum">0101 3000 029</div>
             <div class="pc-actions">
               <button type="button" class="copybtn" id="copyBtn">📋 نسخ الرقم</button>
-              <a class="wabtn" href="https://wa.me/201013000029" target="_blank" rel="noopener">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.14.27-.56.27-1.04.19-1.14-.08-.1-.23-.16-.48-.28z"/></svg>
-                كلّمنا واتساب
-              </a>
             </div>
-            <p class="pc-note">بعد التحويل، ارفع سكرين شوت التحويل تحت — أو ابعته لينا على واتساب لو واجهتك أي مشكلة.</p>
+            <p class="pc-note">بعد التحويل، ارفع سكرين شوت التحويل تحت عشان حجزك يتأكد.</p>
           </div>
         </div>
 
@@ -455,13 +457,8 @@ footer .en{color:var(--gold2);font-size:1.1rem}
           </div>
         </div>
 
-        <div class="fgroup">
-          <label for="fNotes">ملاحظات <span class="hint">(اختياري)</span></label>
-          <textarea id="fNotes" name="notes" placeholder="أي تفاصيل إضافية عن حجزك…"></textarea>
-        </div>
-
         <button type="submit" class="btn btn-gold submit" id="submitBtn">تأكيد الحجز ✓</button>
-        <p class="hint" style="color:var(--muted);text-align:center;margin:12px 0 0;font-size:.88rem">بالضغط على تأكيد الحجز، بياناتك هتتبعت لفريق تنظيم الدفعة وهيتم مراجعة التحويل وتأكيد الحجز معاك على واتساب.</p>
+        <p class="hint" style="color:var(--muted);text-align:center;margin:12px 0 0;font-size:.88rem">بالضغط على تأكيد الحجز، بياناتك هتتبعت لفريق تنظيم الدفعة وهيتم مراجعة التحويل وتأكيد الحجز معاك على رقم الموبايل اللي سجلته.</p>
       </form>
 
       <div class="success" id="successBox" role="status">
@@ -472,10 +469,6 @@ footer .en{color:var(--gold2);font-size:1.1rem}
         <p id="successMsg">حجزك وصلنا وهيتم مراجعة التحويل وتأكيده معاك على رقم الموبايل اللي سجلته. لو لسه ما حوّلتش، حوّل على InstaPay <b dir="ltr">01013000029</b> وابعت السكرين للمنظمين.</p>
         <div class="ref" id="successRef"></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px">
-          <a class="wabtn" href="https://wa.me/201013000029" target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.24 8.25zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.14.27-.56.27-1.04.19-1.14-.08-.1-.23-.16-.48-.28z"/></svg>
-            ابعت سكرين التحويل واتساب
-          </a>
           <button type="button" class="btn btn-ghost" id="againBtn">تسجيل حجز تاني</button>
         </div>
       </div>
@@ -487,7 +480,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
   <div class="stripes" aria-hidden="true"></div>
   <div class="wrap">
     <span><span class="en">MTI MEDICINE — BATCH 2021 · 2026</span></span>
-    <span>للاستفسار عن حجزك: <a href="https://wa.me/201013000029" target="_blank" rel="noopener" style="color:#25d366;font-weight:800">كلّم منظمي الدفعة واتساب</a> على نفس رقم InstaPay.</span>
+    <span>للاستفسار عن حجزك: تواصل مع منظمي الدفعة — رقم InstaPay: <b dir="ltr" style="color:var(--gold2)">0101 3000 029</b></span>
   </div>
 </footer>
 
@@ -622,8 +615,6 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     var specialLength = document.getElementById('fSpecialLength').value.trim();
     var specialWidth = document.getElementById('fSpecialWidth').value.trim();
     var special = (specialLength && specialWidth) ? ("الطول: " + specialLength + " سم × العرض: " + specialWidth + " سم") : "";
-    var sleeveName = document.getElementById('fSleeveName').value.trim();
-    var notes = document.getElementById('fNotes').value.trim();
 
     var words = name.split(/\s+/).filter(Boolean);
     if(words.length < 3) return showErr("من فضلك اكتب الاسم الثلاثي كامل (3 أسماء على الأقل).");
@@ -634,7 +625,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
 
     var price = (paidEl.value === "نعم" ? 680 : 710) + addonsTotal();
     var aText = addonsText();
-    var fullNotes = (notes ? notes + "\n" : "") + "الإضافات المختارة: " + aText + (sleeveName ? ("\nالاسم على الكم: " + sleeveName) : "");
+    var fullNotes = "الإضافات المختارة: " + aText;
     var hasShot = !!shotData;
     var body = new URLSearchParams();
     body.set('name', name);
@@ -644,7 +635,6 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     body.set('designPaid', paidEl.value);
     body.set('price', String(price));
     body.set('addons', aText);
-    body.set('sleeveName', sleeveName);
     body.set('notes', fullNotes);
     body.set('screenshot', shotData);
     body.set('screenshotType', hasShot ? shotType : '');
@@ -654,25 +644,24 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     submitBtn.textContent = "جاري إرسال الحجز…";
 
     fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: body.toString() })
-      .then(function(){ showSuccess(name, sizeEl, special, price, hasShot, aText, sleeveName); })
+      .then(function(){ showSuccess(name, sizeEl, special, price, hasShot, aText); })
       .catch(function(){
         submitBtn.disabled = false; submitBtn.textContent = "تأكيد الحجز ✓";
         showErr("حصلت مشكلة في الاتصال أثناء الإرسال. اتأكد من الإنترنت وحاول تاني.");
       });
   });
 
-  function showSuccess(name, sizeEl, special, price, hasShot, aText, sleeveName){
+  function showSuccess(name, sizeEl, special, price, hasShot, aText){
     var sizeTxt = sizeEl.value === 'special' ? ('مقاس خاص — ' + special) : sizeEl.value;
     document.getElementById('successRef').innerHTML =
       "<b>الاسم:</b> " + escapeHtml(name) + "<br>" +
-      (sleeveName ? ("<b>الاسم على الكم:</b> " + escapeHtml(sleeveName) + "<br>") : "") +
       "<b>المقاس:</b> " + escapeHtml(sizeTxt) + "<br>" +
       "<b>الإضافات:</b> " + escapeHtml(aText || "بدون إضافات") + "<br>" +
       "<b>المبلغ الإجمالي:</b> " + price + " جنيه<br>" +
       "<b>حالة الدفع:</b> " + (hasShot ? "تم التحويل — بانتظار التأكيد" : "لم يتم التحويل بعد");
     document.getElementById('successMsg').innerHTML = hasShot
-      ? "حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على واتساب. شكرًا ليك 🎉"
-      : "حجزك وصلنا. فاضل خطوة واحدة: حوّل <b>" + price + " جنيه</b> على InstaPay <b dir='ltr'>01013000029</b> وابعت سكرين التحويل لمنظمي الدفعة على واتساب عشان حجزك يتأكد نهائيًا.";
+      ? "حجزك وصلنا مع سكرين شوت التحويل، وهيتم مراجعته وتأكيد الحجز معاك على رقم الموبايل اللي سجلته. شكرًا ليك 🎉"
+      : "حجزك وصلنا. فاضل خطوة واحدة: حوّل <b>" + price + " جنيه</b> على InstaPay <b dir='ltr'>01013000029</b> وابعت سكرين التحويل لمنظمي الدفعة عشان حجزك يتأكد نهائيًا.";
     form.hidden = true;
     var box = document.getElementById('successBox');
     box.classList.add('show');
