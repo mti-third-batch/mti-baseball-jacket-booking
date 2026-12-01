@@ -175,6 +175,9 @@ textarea{resize:vertical;min-height:74px}
 .req-tag{display:inline-block;background:var(--err);color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:900;vertical-align:middle}
 .upload .miss-msg{display:none;color:#ffb3b3;font-weight:800;margin-top:8px}
 .upload.error .miss-msg{display:block}
+.fgroup .miss-msg{display:none;color:#ffb3b3;font-weight:800;margin-top:8px}
+.fgroup.error .miss-msg{display:block}
+.fgroup.error .payopt .box{border-color:var(--err);box-shadow:0 0 0 3px rgba(255,107,107,.25)}
 .submit{width:100%;font-size:1.15rem;padding:15px}
 .submit[disabled]{opacity:.6;cursor:wait}
 .err{display:none;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.5);color:#ffb3b3;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:700}
@@ -431,18 +434,19 @@ footer .en{color:var(--gold2);font-size:1.1rem}
           </div>
         </div>
 
-        <div class="fgroup">
-          <span class="flabel" id="methodLabel">طريقة الدفع * <span class="hint">(اختار هتحوّل إزاي — الرقم واحد في الحالتين)</span></span>
-          <div class="payopts" role="radiogroup" aria-labelledby="methodLabel">
+        <div class="fgroup" id="methodGroup">
+          <span class="flabel" id="methodLabel">طريقة الدفع * <span class="req-tag">إلزامي</span> <span class="hint">(لازم تختار واحدة بنفسك — مفيش اختيار جاهز، والرقم واحد في الحالتين)</span></span>
+          <div class="payopts" role="radiogroup" aria-labelledby="methodLabel" aria-required="true">
             <label class="payopt">
-              <input type="radio" name="payMethod" value="InstaPay" checked>
+              <input type="radio" name="payMethod" value="InstaPay" required>
               <span class="box"><b>InstaPay</b><span class="amt">بدون رسوم</span><small>تحويل فوري من تطبيق انستا باي</small></span>
             </label>
             <label class="payopt">
-              <input type="radio" name="payMethod" value="فودافون كاش">
+              <input type="radio" name="payMethod" value="فودافون كاش" required>
               <span class="box"><b>ڤودافون كاش</b><span class="amt">+10 جنيه</span><small>بتتضاف رسوم سحب 10 جنيه على الإجمالي</small></span>
             </label>
           </div>
+          <div class="miss-msg">⚠️ لسه ما اخترتش طريقة الدفع — اختر InstaPay أو ڤودافون كاش عشان الحجز يكمل ويتسجل صح.</div>
         </div>
 
         <div class="totalbar">
@@ -527,7 +531,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
   }
   function currentMethod(){
     var r = form.querySelector('input[name="payMethod"]:checked');
-    return r ? r.value : "InstaPay";
+    return r ? r.value : "";
   }
   function methodFee(){
     return currentMethod() === "فودافون كاش" ? VODA_FEE : 0;
@@ -554,8 +558,18 @@ footer .en{color:var(--gold2);font-size:1.1rem}
   var pcTag = document.getElementById('pcTag');
   var pcLabel = document.getElementById('pcLabel');
   var payCardLabel = document.getElementById('payCardLabel');
+  var methodGroup = document.getElementById('methodGroup');
   function updatePaycard(){
-    var vodafone = currentMethod() === "فودافون كاش";
+    var m = currentMethod();
+    if(!m){
+      pcLogo.textContent = "؟";
+      pcBrand.textContent = "اختر طريقة الدفع";
+      pcTag.textContent = "لسه ما اخترتش";
+      pcLabel.textContent = "اختار InstaPay أو ڤودافون كاش من الاختيارات اللي فوق الأول — الرقم واحد في الحالتين:";
+      payCardLabel.textContent = "الدفع — اختر الطريقة الأول";
+      return;
+    }
+    var vodafone = m === "فودافون كاش";
     pcLogo.textContent = vodafone ? "VC" : "IP";
     pcBrand.textContent = vodafone ? "ڤودافون كاش" : "InstaPay";
     pcTag.textContent = vodafone ? "محفظة موبايل" : "دفع فوري ⚡";
@@ -578,7 +592,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       priceBreak.textContent = extra.length ? (extra.join(" — ") + " — هتتضاف على سعر الجاكيت") : "";
     } else {
       priceSum.textContent = (p + at + fee) + " ج.م";
-      priceNote.textContent = (p === 680 ? "لأنك دفعت رسوم التصميم قبل كده" : "شامل رسوم التصميم") + " — الدفع عبر " + method;
+      priceNote.textContent = (p === 680 ? "لأنك دفعت رسوم التصميم قبل كده" : "شامل رسوم التصميم") + (method ? (" — الدفع عبر " + method) : " — لسه ما اخترتش طريقة الدفع (ڤودافون كاش هتضيف 10 جنيه رسوم سحب)");
       var parts = ["الجاكيت " + p + " جنيه"];
       if(at > 0) parts.push("إضافات " + at + " جنيه (" + addonsText() + ")");
       if(fee > 0) parts.push("رسوم سحب ڤودافون كاش " + fee + " جنيه");
@@ -592,6 +606,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       specialWrap.hidden = !special;
       if(special) document.getElementById('fSpecialLength').focus();
     }
+    if(e.target.name === 'payMethod') methodGroup.classList.remove('error');
     if(e.target.name === 'designPaid' || e.target.name === 'addon' || e.target.name === 'payMethod') refreshPrice();
   });
 
@@ -679,7 +694,13 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     if(!sizeEl) return showErr("من فضلك اختر المقاس.");
     if(sizeEl.value === 'special' && (!specialLength || !specialWidth)) return showErr("اخترت مقاس خاص — اكتب الطول والعرض الاتنين بالسنتيمتر.");
     if(!paidEl) return showErr("من فضلك اختر هل دفعت رسوم التصميم ولا لأ، عشان نحدد المبلغ الصح.");
-    if(!form.querySelector('input[name="payMethod"]:checked')) return showErr("من فضلك اختر طريقة الدفع: InstaPay أو ڤودافون كاش.");
+    if(!form.querySelector('input[name="payMethod"]:checked')){
+      errBox.textContent = "اختيار طريقة الدفع إجباري — اختر InstaPay أو ڤودافون كاش قبل تأكيد الحجز، عشان طريقة دفعك تتسجل مع حجزك.";
+      errBox.classList.add('show');
+      methodGroup.classList.add('error');
+      methodGroup.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
     if(!shotData){
       if(shotInput.files && shotInput.files[0]) return showErr("الصورة لسه بتتجهّز — استنى ثانية وحاول تأكيد الحجز تاني.");
       return showShotErr();
@@ -722,7 +743,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       "<b>الاسم:</b> " + escapeHtml(name) + "<br>" +
       "<b>المقاس:</b> " + escapeHtml(sizeTxt) + "<br>" +
       "<b>الإضافات:</b> " + escapeHtml(aText || "بدون إضافات") + "<br>" +
-      "<b>طريقة الدفع:</b> " + escapeHtml(method || "InstaPay") + "<br>" +
+      "<b>طريقة الدفع:</b> " + escapeHtml(method) + "<br>" +
       "<b>المبلغ الإجمالي:</b> " + price + " جنيه<br>" +
       "<b>حالة الدفع:</b> مؤكد";
     document.getElementById('successMsg').innerHTML =
@@ -739,7 +760,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     document.getElementById('successBox').classList.remove('show');
     specialWrap.hidden = true; shotData=""; shotType="";
     shotName.textContent=""; shotPreview.hidden = true;
-    shotUpload.classList.remove('error'); hideErr();
+    shotUpload.classList.remove('error'); methodGroup.classList.remove('error'); hideErr();
     submitBtn.disabled = false; submitBtn.textContent = "تأكيد الحجز ✓";
     refreshPrice();
     document.getElementById('book').scrollIntoView({behavior:'smooth'});
