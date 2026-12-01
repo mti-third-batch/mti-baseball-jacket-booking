@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="احجز جاكيت MTI Baseball — دفعة طب 2021–2026. اختر مقاسك، حوّل عبر InstaPay، وأكد حجزك في دقيقة." />
+<meta name="description" content="احجز جاكيت MTI Baseball — دفعة طب 2021–2026. اختر مقاسك، حوّل عبر InstaPay أو ڤودافون كاش، وأكد حجزك في دقيقة." />
 <link rel="icon" href="data:," />
 <title>حجز جاكيت MTI — Baseball Jacket</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,7 +198,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     <div>
       <span class="badge"><i></i> الحجز مفتوح الآن — دفعة طب MTI</span>
       <h1><span class="en">MTI BASEBALL JACKET</span> جاكيت التخرّج اللي هيبقى <span class="gold">ذكرى العمر</span></h1>
-      <p class="lead">تصميم مطرّز فاخر باللون الكحلي والذهبي — شعار Seniors Class of 2026 من الأمام، وتصميم MTI Medicine الكامل من الخلف. املأ البيانات، حوّل عبر InstaPay، وحجزك بيوصّلنا فورًا.</p>
+      <p class="lead">تصميم مطرّز فاخر باللون الكحلي والذهبي — شعار Seniors Class of 2026 من الأمام، وتصميم MTI Medicine الكامل من الخلف. املأ البيانات، حوّل عبر InstaPay أو ڤودافون كاش، وحجزك بيوصّلنا فورًا.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#book">احجز جاكيتك دلوقتي</a>
         <a class="btn btn-ghost" href="#design">شوف التصميم</a>
@@ -228,7 +228,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     <div class="sec-head"><h2>إزاي تحجز؟</h2><span class="en">3 STEPS</span></div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>املأ بياناتك</h3><p>الاسم الثلاثي، رقم الموبايل، والمقاس من XS لحد 4XL — أو اختر مقاس خاص واكتب تفاصيله.</p></div>
-      <div class="step"><div class="num">2</div><h3>حوّل على InstaPay</h3><p>حوّل المبلغ المطلوب (680 أو 710 جنيه) على الرقم الموجود في نموذج الحجز، وخد سكرين شوت للتحويل.</p></div>
+      <div class="step"><div class="num">2</div><h3>حوّل على InstaPay أو ڤودافون كاش</h3><p>حوّل المبلغ المطلوب (680 أو 710 جنيه) على الرقم الموجود في نموذج الحجز — ولو اخترت ڤودافون كاش هيتضاف 10 جنيه رسوم سحب على الإجمالي. وخد سكرين شوت للتحويل.</p></div>
       <div class="step"><div class="num">3</div><h3>ارفع السكرين وأكّد</h3><p>ارفع سكرين شوت التحويل واضغط تأكيد الحجز — بياناتك هتوصلنا على طول وحجزك هيتأكد.</p></div>
     </div>
   </section>
@@ -315,7 +315,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
         </div>
 
         <div class="fgroup">
-          <label for="fPhone">رقم الموبايل * <span class="hint">(المسجل على InstaPay)</span></label>
+          <label for="fPhone">رقم الموبايل * <span class="hint">(المسجل على InstaPay أو ڤودافون كاش)</span></label>
           <input type="tel" id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required />
         </div>
 
@@ -431,19 +431,33 @@ footer .en{color:var(--gold2);font-size:1.1rem}
           </div>
         </div>
 
+        <div class="fgroup">
+          <span class="flabel" id="methodLabel">طريقة الدفع * <span class="hint">(اختار هتحوّل إزاي — الرقم واحد في الحالتين)</span></span>
+          <div class="payopts" role="radiogroup" aria-labelledby="methodLabel">
+            <label class="payopt">
+              <input type="radio" name="payMethod" value="InstaPay" checked>
+              <span class="box"><b>InstaPay</b><span class="amt">بدون رسوم</span><small>تحويل فوري من تطبيق انستا باي</small></span>
+            </label>
+            <label class="payopt">
+              <input type="radio" name="payMethod" value="فودافون كاش">
+              <span class="box"><b>ڤودافون كاش</b><span class="amt">+10 جنيه</span><small>بتتضاف رسوم سحب 10 جنيه على الإجمالي</small></span>
+            </label>
+          </div>
+        </div>
+
         <div class="totalbar">
-          <div><small>المبلغ المطلوب تحويله على InstaPay</small><span id="priceNote">اختر حالة دفع رسوم التصميم عشان يظهر المبلغ</span><span class="breakdown" id="priceBreak"></span></div>
+          <div><small>المبلغ المطلوب تحويله</small><span id="priceNote">اختر حالة دفع رسوم التصميم عشان يظهر المبلغ</span><span class="breakdown" id="priceBreak"></span></div>
           <div class="sum" id="priceSum">—</div>
         </div>
 
         <div class="fgroup">
-          <span class="flabel">ادفع عبر InstaPay</span>
+          <span class="flabel" id="payCardLabel">ادفع عبر InstaPay</span>
           <div class="paycard">
             <div class="pc-head">
-              <span class="brand"><span class="logo">IP</span> InstaPay</span>
-              <span class="pc-tag">دفع فوري ⚡</span>
+              <span class="brand"><span class="logo" id="pcLogo">IP</span> <span id="pcBrand">InstaPay</span></span>
+              <span class="pc-tag" id="pcTag">دفع فوري ⚡</span>
             </div>
-            <p class="pc-label">حوّل مبلغ الجاكيت من تطبيق InstaPay على الرقم ده:</p>
+            <p class="pc-label" id="pcLabel">حوّل مبلغ الجاكيت من تطبيق InstaPay على الرقم ده:</p>
             <div class="num" id="instaNum">0101 3000 029</div>
             <div class="pc-actions">
               <button type="button" class="copybtn" id="copyBtn">📋 نسخ الرقم</button>
@@ -458,7 +472,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
             <input type="file" id="fShot" accept="image/*" required />
             <div class="fname" id="shotName"></div>
             <img id="shotPreview" alt="معاينة سكرين شوت التحويل" hidden />
-            <div class="miss-msg">⚠️ لسه ما رفعتش سكرين شوت التحويل — حوّل على InstaPay وارفع السكرين هنا الأول.</div>
+            <div class="miss-msg">⚠️ لسه ما رفعتش سكرين شوت التحويل — حوّل المبلغ وارفع السكرين هنا الأول.</div>
           </div>
         </div>
 
@@ -493,6 +507,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
 (function(){
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbx0cL9bq4Q1_IrXq8Auf6glmpG2iwswTKXXO6uVWae86niZ3idHiTTAPnFZdR-DuLNL/exec";
   var INSTA = "01013000029";
+  var VODA_FEE = 10;
   var form = document.getElementById('bookForm');
   var errBox = document.getElementById('formErr');
   var specialWrap = document.getElementById('specialWrap');
@@ -509,6 +524,13 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     var r = form.querySelector('input[name="designPaid"]:checked');
     if(!r) return null;
     return r.value === "نعم" ? 680 : 710;
+  }
+  function currentMethod(){
+    var r = form.querySelector('input[name="payMethod"]:checked');
+    return r ? r.value : "InstaPay";
+  }
+  function methodFee(){
+    return currentMethod() === "فودافون كاش" ? VODA_FEE : 0;
   }
   function selectedAddons(){
     var list = [];
@@ -527,20 +549,42 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     return list.map(function(a){ return a.price > 0 ? (a.name + " (+" + a.price + " جنيه)") : (a.name + " (مجاني)"); }).join("، ");
   }
   var priceBreak = document.getElementById('priceBreak');
+  var pcLogo = document.getElementById('pcLogo');
+  var pcBrand = document.getElementById('pcBrand');
+  var pcTag = document.getElementById('pcTag');
+  var pcLabel = document.getElementById('pcLabel');
+  var payCardLabel = document.getElementById('payCardLabel');
+  function updatePaycard(){
+    var vodafone = currentMethod() === "فودافون كاش";
+    pcLogo.textContent = vodafone ? "VC" : "IP";
+    pcBrand.textContent = vodafone ? "ڤودافون كاش" : "InstaPay";
+    pcTag.textContent = vodafone ? "محفظة موبايل" : "دفع فوري ⚡";
+    pcLabel.textContent = vodafone
+      ? "حوّل مبلغ الجاكيت من محفظة ڤودافون كاش على الرقم ده:"
+      : "حوّل مبلغ الجاكيت من تطبيق InstaPay على الرقم ده:";
+    payCardLabel.textContent = vodafone ? "ادفع عبر ڤودافون كاش" : "ادفع عبر InstaPay";
+  }
   function refreshPrice(){
     var p = currentPrice();
     var at = addonsTotal();
+    var fee = methodFee();
+    var method = currentMethod();
     if(p === null){
       priceSum.textContent = "—";
       priceNote.textContent = "اختر حالة دفع رسوم التصميم عشان يظهر المبلغ";
-      priceBreak.textContent = at > 0 ? ("إضافات مختارة: +" + at + " جنيه — هتتضاف على سعر الجاكيت") : "";
+      var extra = [];
+      if(at > 0) extra.push("إضافات مختارة: +" + at + " جنيه");
+      if(fee > 0) extra.push("رسوم سحب ڤودافون كاش: +" + fee + " جنيه");
+      priceBreak.textContent = extra.length ? (extra.join(" — ") + " — هتتضاف على سعر الجاكيت") : "";
     } else {
-      priceSum.textContent = (p + at) + " ج.م";
-      priceNote.textContent = p === 680 ? "لأنك دفعت رسوم التصميم قبل كده" : "شامل رسوم التصميم";
-      priceBreak.textContent = at > 0
-        ? ("الجاكيت " + p + " جنيه + إضافات " + at + " جنيه (" + addonsText() + ")")
-        : "سعر الجاكيت فقط — بدون إضافات";
+      priceSum.textContent = (p + at + fee) + " ج.م";
+      priceNote.textContent = (p === 680 ? "لأنك دفعت رسوم التصميم قبل كده" : "شامل رسوم التصميم") + " — الدفع عبر " + method;
+      var parts = ["الجاكيت " + p + " جنيه"];
+      if(at > 0) parts.push("إضافات " + at + " جنيه (" + addonsText() + ")");
+      if(fee > 0) parts.push("رسوم سحب ڤودافون كاش " + fee + " جنيه");
+      priceBreak.textContent = parts.join(" + ");
     }
+    updatePaycard();
   }
   form.addEventListener('change', function(e){
     if(e.target.name === 'size'){
@@ -548,7 +592,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       specialWrap.hidden = !special;
       if(special) document.getElementById('fSpecialLength').focus();
     }
-    if(e.target.name === 'designPaid' || e.target.name === 'addon') refreshPrice();
+    if(e.target.name === 'designPaid' || e.target.name === 'addon' || e.target.name === 'payMethod') refreshPrice();
   });
 
   // Copy InstaPay number
@@ -613,7 +657,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
   }
   function hideErr(){ errBox.classList.remove('show'); }
   function showShotErr(){
-    errBox.textContent = "الحجز مش هيتأكد من غير الدفع! حوّل المبلغ على InstaPay على الرقم 01013000029 الأول، وبعدين ارفع سكرين شوت التحويل هنا.";
+    errBox.textContent = "الحجز مش هيتأكد من غير الدفع! حوّل المبلغ على " + currentMethod() + " على الرقم 01013000029 الأول، وبعدين ارفع سكرين شوت التحويل هنا.";
     errBox.classList.add('show');
     shotUpload.classList.add('error');
     document.getElementById('shotGroup').scrollIntoView({behavior:'smooth', block:'center'});
@@ -635,14 +679,17 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     if(!sizeEl) return showErr("من فضلك اختر المقاس.");
     if(sizeEl.value === 'special' && (!specialLength || !specialWidth)) return showErr("اخترت مقاس خاص — اكتب الطول والعرض الاتنين بالسنتيمتر.");
     if(!paidEl) return showErr("من فضلك اختر هل دفعت رسوم التصميم ولا لأ، عشان نحدد المبلغ الصح.");
+    if(!form.querySelector('input[name="payMethod"]:checked')) return showErr("من فضلك اختر طريقة الدفع: InstaPay أو ڤودافون كاش.");
     if(!shotData){
       if(shotInput.files && shotInput.files[0]) return showErr("الصورة لسه بتتجهّز — استنى ثانية وحاول تأكيد الحجز تاني.");
       return showShotErr();
     }
 
-    var price = (paidEl.value === "نعم" ? 680 : 710) + addonsTotal();
+    var method = currentMethod();
+    var fee = methodFee();
+    var price = (paidEl.value === "نعم" ? 680 : 710) + addonsTotal() + fee;
     var aText = addonsText();
-    var fullNotes = "الإضافات المختارة: " + aText;
+    var fullNotes = "طريقة الدفع: " + method + (fee ? " (شامل " + fee + " جنيه رسوم سحب ڤودافون كاش)" : "") + " — الإضافات المختارة: " + aText;
     var hasShot = !!shotData;
     var body = new URLSearchParams();
     body.set('name', name);
@@ -650,6 +697,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     body.set('size', sizeEl.value);
     body.set('specialSize', sizeEl.value === 'special' ? special : '');
     body.set('designPaid', paidEl.value);
+    body.set('paymentMethod', method);
     body.set('price', String(price));
     body.set('addons', aText);
     body.set('notes', fullNotes);
@@ -661,19 +709,20 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     submitBtn.textContent = "جاري إرسال الحجز…";
 
     fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: body.toString() })
-      .then(function(){ showSuccess(name, sizeEl, special, price, hasShot, aText); })
+      .then(function(){ showSuccess(name, sizeEl, special, price, hasShot, aText, method); })
       .catch(function(){
         submitBtn.disabled = false; submitBtn.textContent = "تأكيد الحجز ✓";
         showErr("حصلت مشكلة في الاتصال أثناء الإرسال. اتأكد من الإنترنت وحاول تاني.");
       });
   });
 
-  function showSuccess(name, sizeEl, special, price, hasShot, aText){
+  function showSuccess(name, sizeEl, special, price, hasShot, aText, method){
     var sizeTxt = sizeEl.value === 'special' ? ('مقاس خاص — ' + special) : sizeEl.value;
     document.getElementById('successRef').innerHTML =
       "<b>الاسم:</b> " + escapeHtml(name) + "<br>" +
       "<b>المقاس:</b> " + escapeHtml(sizeTxt) + "<br>" +
       "<b>الإضافات:</b> " + escapeHtml(aText || "بدون إضافات") + "<br>" +
+      "<b>طريقة الدفع:</b> " + escapeHtml(method || "InstaPay") + "<br>" +
       "<b>المبلغ الإجمالي:</b> " + price + " جنيه<br>" +
       "<b>حالة الدفع:</b> مؤكد";
     document.getElementById('successMsg').innerHTML =
