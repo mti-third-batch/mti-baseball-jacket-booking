@@ -199,10 +199,52 @@ textarea{resize:vertical;min-height:74px}
 footer{margin-top:52px;background:rgba(5,13,26,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(245,241,230,.08)}
 footer .wrap{padding-top:22px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:.9rem}
 footer .en{color:var(--gold2);font-size:1.1rem}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* ---------- floating countdown timer ---------- */
+.cd-float{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(135deg,rgba(18,41,79,.97),rgba(10,26,51,.98));border:1.5px solid var(--gold);border-radius:16px;padding:9px 16px 10px;box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(232,201,126,.25);text-align:center;min-width:224px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cd-float .cd-label{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--gold2);font-weight:900;font-size:.95rem}
+.cd-float .cd-label i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 4px rgba(47,191,113,.18);animation:cdPulse 1.6s ease-in-out infinite}
+@keyframes cdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.cd-float .cd-time{direction:ltr;display:flex;align-items:baseline;justify-content:center;gap:5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.cd-float .cd-cell{display:flex;flex-direction:column;align-items:center;min-width:42px}
+.cd-float .cd-num{font-family:"Bebas Neue",sans-serif;font-size:1.8rem;line-height:1;color:var(--cream);letter-spacing:.05em}
+.cd-float .cd-unit{font-size:.68rem;color:var(--muted);font-weight:700}
+.cd-float .cd-sep{font-family:"Bebas Neue",sans-serif;font-size:1.3rem;color:var(--gold)}
+.cd-float .cd-note{color:var(--muted);font-size:.78rem;font-weight:700;margin-top:2px}
+body{padding-bottom:118px}
+@media(max-width:560px){
+  .cd-float{inset-inline-start:auto;inset-inline-end:10px;bottom:calc(10px + env(safe-area-inset-bottom));min-width:0;padding:8px 14px 9px}
+  .cd-float .cd-label{font-size:.9rem}
+  .cd-float .cd-cell{min-width:38px}
+  .cd-float .cd-num{font-size:1.6rem}
+  .cd-float .cd-sep{font-size:1.15rem}
+  body{padding-bottom:104px}
+}
+.cd-float.urgent{border-color:var(--err);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 3px rgba(255,107,107,.22)}
+.cd-float.urgent .cd-label{color:#ffb3b3}
+.cd-float.urgent .cd-label i{background:var(--err);box-shadow:0 0 0 4px rgba(255,107,107,.2)}
+.cd-float.urgent .cd-num{color:#ffb3b3}
+.cd-float.closed .cd-num{font-size:1.25rem;font-family:"Cairo",sans-serif;font-weight:900;color:#ffb3b3;letter-spacing:0}
+.closed-note{display:none;gap:10px;align-items:flex-start;background:rgba(255,107,107,.13);border:1.5px solid rgba(255,107,107,.6);border-radius:16px;padding:14px 16px;margin-bottom:20px;font-weight:800;line-height:1.8}
+.closed-note.show{display:flex}
+.closed-note .ic{flex:0 0 auto;font-size:1.3rem;line-height:1.5}
+.closed-note b{color:#ffb3b3}
+form.closed .submit{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn{transition:none}.cd-float .cd-label i{animation:none}}
 </style>
 </head>
 <body>
+
+<div class="cd-float" id="cdFloat" role="timer" aria-label="الوقت المتبقي على قفل الحجز">
+  <div class="cd-label"><i></i> الحجز هيقفل كمان</div>
+  <div class="cd-time" id="cdTime">
+    <span class="cd-cell"><span class="cd-num" id="cdH">--</span><span class="cd-unit">ساعة</span></span>
+    <span class="cd-sep">:</span>
+    <span class="cd-cell"><span class="cd-num" id="cdM">--</span><span class="cd-unit">دقيقة</span></span>
+    <span class="cd-sep">:</span>
+    <span class="cd-cell"><span class="cd-num" id="cdS">--</span><span class="cd-unit">ثانية</span></span>
+  </div>
+  <div class="cd-note" id="cdNote">الحجز بيقفل النهاردة الساعة 5 مساءً — الحق احجز قبل ما يقفل ⏳</div>
+</div>
 
 <header class="hero">
   <div class="hero-inner">
@@ -318,6 +360,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
       <form id="bookForm" novalidate>
         <h2>بيانات الحجز</h2>
         <p class="sub">كل الحقول المطلوبة عليها علامة * — راجع بياناتك قبل التأكيد.</p>
+        <div class="closed-note" id="closedNote" role="alert"><span class="ic">🔒</span><span><b>الحجز قفل خلاص.</b> انتهت مهلة الحجز الساعة 5 مساءً، ومبقاش ممكن إرسال حجوزات جديدة. شكرًا لكل اللي حجزوا!</span></div>
         <div class="err" id="formErr" role="alert"></div>
 
         <div class="fgroup">
@@ -688,6 +731,7 @@ footer .en{color:var(--gold2);font-size:1.1rem}
 
   form.addEventListener('submit', function(ev){
     ev.preventDefault(); hideErr();
+    if(bookingClosed) return showErr("الحجز قفل خلاص — انتهت مهلة الحجز الساعة 5 مساءً، ومبقاش ممكن إرسال حجوزات جديدة.");
     var name = document.getElementById('fName').value.trim();
     var phone = document.getElementById('fPhone').value.trim();
     var sizeEl = form.querySelector('input[name="size"]:checked');
@@ -773,6 +817,43 @@ footer .en{color:var(--gold2);font-size:1.1rem}
     refreshPrice();
     document.getElementById('book').scrollIntoView({behavior:'smooth'});
   });
+
+  // ---------- countdown to booking close: today 2026-12-02, 17:00 Africa/Cairo ----------
+  var DEADLINE = 1796223600000; // 2026-12-02T17:00:00+02:00
+  var bookingClosed = false;
+  var cdFloat = document.getElementById('cdFloat');
+  var cdH = document.getElementById('cdH'), cdM = document.getElementById('cdM'), cdS = document.getElementById('cdS');
+  var cdTime = document.getElementById('cdTime'), cdNote = document.getElementById('cdNote');
+  var heroBadge = document.querySelector('.hero .badge');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function closeBooking(){
+    if(bookingClosed) return;
+    bookingClosed = true;
+    form.classList.add('closed');
+    var els = form.querySelectorAll('input, textarea, select, button');
+    for(var i = 0; i < els.length; i++) els[i].disabled = true;
+    submitBtn.textContent = "الحجز قفل 🔒";
+    document.getElementById('closedNote').classList.add('show');
+    if(heroBadge) heroBadge.innerHTML = '<i style="background:var(--err);box-shadow:0 0 0 4px rgba(255,107,107,.18)"></i> الحجز قفل — دفعة طب MTI';
+    cdFloat.classList.remove('urgent');
+    cdFloat.classList.add('closed');
+    cdFloat.querySelector('.cd-label').innerHTML = '🔒 الحجز قفل';
+    cdTime.innerHTML = '<span class="cd-num">انتهت مهلة الحجز</span>';
+    cdNote.textContent = 'الحجز قفل الساعة 5 مساءً — شكرًا لكل اللي حجزوا 🙏';
+  }
+  function tickCountdown(){
+    var left = DEADLINE - Date.now();
+    if(left <= 0){ closeBooking(); return false; }
+    var s = Math.floor(left / 1000);
+    cdH.textContent = pad(Math.floor(s / 3600));
+    cdM.textContent = pad(Math.floor(s % 3600 / 60));
+    cdS.textContent = pad(s % 60);
+    if(left < 30 * 60 * 1000) cdFloat.classList.add('urgent');
+    return true;
+  }
+  if(tickCountdown()){
+    var cdTimer = setInterval(function(){ if(!tickCountdown()) clearInterval(cdTimer); }, 1000);
+  }
 
   refreshPrice();
 })();
