@@ -506,18 +506,15 @@ form.closed .submit{opacity:.55;cursor:not-allowed}
         </div>
 
         <div class="fgroup">
-          <span class="flabel" id="payCardLabel">الدفع — اختر الطريقة الأول</span>
+          <span class="flabel" id="payCardLabel">الدفع</span>
           <div class="paycard">
             <div class="pc-head">
-              <span class="brand"><span class="logo" id="pcLogo">؟</span> <span id="pcBrand">اختر طريقة الدفع</span></span>
-              <span class="pc-tag" id="pcTag">لسه ما اخترتش</span>
+              <span class="brand"><span class="logo" id="pcLogo">🔒</span> <span id="pcBrand">رقم الدفع مخفي</span></span>
+              <span class="pc-tag" id="pcTag">الحجز قفل</span>
             </div>
-            <p class="pc-label" id="pcLabel">اختار InstaPay أو ڤودافون كاش من الاختيارات اللي فوق الأول:</p>
-            <div class="num" id="instaNum">0101 3000 029</div>
-            <div class="pc-actions">
-              <button type="button" class="copybtn" id="copyBtn">📋 نسخ الرقم</button>
-            </div>
-            <p class="pc-note">بعد التحويل، ارفع سكرين شوت التحويل تحت — <b>الحجز مش هيتأكد من غير الدفع والسكرين.</b></p>
+            <p class="pc-label" id="pcLabel">الحجز قفل، ورقم الدفع اتشال من الموقع:</p>
+            <div class="num" id="instaNum" aria-label="رقم الدفع مخفي">•••• •••• •••</div>
+            <p class="pc-note">مش متاح تحويلات جديدة دلوقتي — <b>الحجز قفل ومحدش يحوّل على الرقم تاني.</b></p>
           </div>
         </div>
 
@@ -561,7 +558,6 @@ form.closed .submit{opacity:.55;cursor:not-allowed}
 <script>
 (function(){
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbx0cL9bq4Q1_IrXq8Auf6glmpG2iwswTKXXO6uVWae86niZ3idHiTTAPnFZdR-DuLNL/exec";
-  var INSTA = "01013000029";
   var VODA_FEE = 10;
   var form = document.getElementById('bookForm');
   var errBox = document.getElementById('formErr');
@@ -611,23 +607,11 @@ form.closed .submit{opacity:.55;cursor:not-allowed}
   var payCardLabel = document.getElementById('payCardLabel');
   var methodGroup = document.getElementById('methodGroup');
   function updatePaycard(){
-    var m = currentMethod();
-    if(!m){
-      pcLogo.textContent = "؟";
-      pcBrand.textContent = "اختر طريقة الدفع";
-      pcTag.textContent = "لسه ما اخترتش";
-      pcLabel.textContent = "اختار InstaPay أو ڤودافون كاش من الاختيارات اللي فوق الأول:";
-      payCardLabel.textContent = "الدفع — اختر الطريقة الأول";
-      return;
-    }
-    var vodafone = m === "فودافون كاش";
-    pcLogo.textContent = vodafone ? "VC" : "IP";
-    pcBrand.textContent = vodafone ? "ڤودافون كاش" : "InstaPay";
-    pcTag.textContent = vodafone ? "محفظة موبايل" : "دفع فوري ⚡";
-    pcLabel.textContent = vodafone
-      ? "حوّل مبلغ الجاكيت من محفظة ڤودافون كاش على الرقم ده:"
-      : "حوّل مبلغ الجاكيت من تطبيق InstaPay على الرقم ده:";
-    payCardLabel.textContent = vodafone ? "ادفع عبر ڤودافون كاش" : "ادفع عبر InstaPay";
+    pcLogo.textContent = "🔒";
+    pcBrand.textContent = "رقم الدفع مخفي";
+    pcTag.textContent = "الحجز قفل";
+    pcLabel.textContent = "الحجز قفل، ورقم الدفع اتشال من الموقع:";
+    payCardLabel.textContent = "الدفع";
   }
   function refreshPrice(){
     var p = currentPrice();
@@ -659,26 +643,6 @@ form.closed .submit{opacity:.55;cursor:not-allowed}
     }
     if(e.target.name === 'payMethod') methodGroup.classList.remove('error');
     if(e.target.name === 'designPaid' || e.target.name === 'addon' || e.target.name === 'payMethod') refreshPrice();
-  });
-
-  // Copy InstaPay number
-  var copyBtn = document.getElementById('copyBtn');
-  copyBtn.addEventListener('click', function(){
-    function done(){
-      copyBtn.textContent = "✅ اتنسخ!";
-      copyBtn.classList.add('done');
-      setTimeout(function(){ copyBtn.textContent = "📋 نسخ الرقم"; copyBtn.classList.remove('done'); }, 2200);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(INSTA).then(done, function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = INSTA; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); done(); }catch(e){}
-      document.body.removeChild(ta);
-    }
   });
 
   // Screenshot: read + downscale to keep upload light, keep base64 (no prefix)
@@ -723,7 +687,7 @@ form.closed .submit{opacity:.55;cursor:not-allowed}
   }
   function hideErr(){ errBox.classList.remove('show'); }
   function showShotErr(){
-    errBox.textContent = "الحجز مش هيتأكد من غير الدفع! حوّل المبلغ على " + currentMethod() + " على الرقم 01013000029 الأول، وبعدين ارفع سكرين شوت التحويل هنا.";
+    errBox.textContent = "الحجز مش هيتأكد من غير الدفع! حوّل المبلغ الأول، وبعدين ارفع سكرين شوت التحويل هنا.";
     errBox.classList.add('show');
     shotUpload.classList.add('error');
     document.getElementById('shotGroup').scrollIntoView({behavior:'smooth', block:'center'});
